@@ -1,0 +1,27 @@
+DOC-ID: FEE-2024
+TITLE: Fee Payment and Refund Policy 2024
+TYPE: policy
+DATE: 2024-06-20
+TOPICS: fees
+
+=== PAGE 1 ===
+Section 1.1 Payment Schedule
+The semester fee is payable in two instalments. The first instalment is due within 15 days of the start of the semester and the second within 60 days of the start of the semester.
+Section 1.2 Late Fee
+A late fee of Rs 50 per day is charged on delayed payment, subject to a maximum of Rs 1000. The late fee is calculated from the day after the due date.
+Section 1.3 Payment Modes
+Fees can be paid through the college portal by UPI, net banking or card, or by demand draft at the Accounts Office. Cash is not accepted.
+
+=== PAGE 2 ===
+Section 2.1 Refund on Withdrawal
+A student who withdraws within 15 days of admission receives a refund of 90% of the tuition fee. No tuition fee is refunded after 30 days from admission. Application fee is never refunded.
+Section 2.2 Caution Deposit
+The caution deposit is refunded within 30 days of receipt of the no-dues certificate from the Library, Hostel and Laboratories.
+
+=== PAGE 3 ===
+Section 3.1 Merit Scholarship
+Students with a CGPA of 9.0 or above in the previous year receive a 25% waiver of the tuition fee for the next academic year.
+Section 3.2 Fee Deferral for Government Scholarship Students
+Students awaiting disbursal of a government scholarship may request deferral of the fee. Deferral is an exception and is granted only with the written approval of the Principal.
+Section 3.3 Fee Receipts
+Fee receipts are generated on the portal immediately after payment and can be downloaded at any time.

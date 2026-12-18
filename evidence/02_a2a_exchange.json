@@ -1,0 +1,220 @@
+{
+  "note": "Specialist runs in its own process (pid shown); orchestrator is a different pid.",
+  "specialist_health": {
+    "ok": true,
+    "passages": 38,
+    "pid": 355
+  },
+  "orchestrator_pid": 359,
+  "agent_card": {
+    "protocolVersion": "0.3.0",
+    "name": "Campus Policy Specialist",
+    "description": "Looks up attendance, examination, fee and library rules in the official college documents, cites section and page, and flags conflicting circulars.",
+    "url": "http://127.0.0.1:9001/",
+    "preferredTransport": "JSONRPC",
+    "version": "1.0.0",
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "skills": [
+      {
+        "id": "policy_lookup",
+        "name": "Policy lookup with citations",
+        "description": "Retrieve rules relevant to a student enquiry; return evidence, key sentences and conflicts.",
+        "tags": [
+          "attendance",
+          "examinations",
+          "fees",
+          "library",
+          "rag"
+        ],
+        "examples": [
+          "What is the late fee for semester fees?"
+        ]
+      }
+    ]
+  },
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "b9f479a5-ed30-4e1f-b68b-3e46085af993",
+    "method": "message/send",
+    "params": {
+      "message": {
+        "kind": "message",
+        "role": "user",
+        "messageId": "727abc93-1e16-4447-be49-76af08d52ad6",
+        "parts": [
+          {
+            "kind": "text",
+            "text": "What is the late fee for delayed fee payment?"
+          },
+          {
+            "kind": "data",
+            "data": {
+              "topic": "fees",
+              "top_k": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": "b9f479a5-ed30-4e1f-b68b-3e46085af993",
+    "result": {
+      "id": "6a582875-8a23-4130-bdfe-29cefb2190bd",
+      "contextId": "2c693188-6ed1-408f-a269-2a7f5c847287",
+      "kind": "task",
+      "status": {
+        "state": "completed"
+      },
+      "artifacts": [
+        {
+          "artifactId": "b923ae12-af8a-4ce7-9e86-3ff872ed23c4",
+          "name": "policy_findings",
+          "parts": [
+            {
+              "kind": "text",
+              "text": "Found 4 relevant passages, 1 conflict(s); best coverage 100%."
+            },
+            {
+              "kind": "data",
+              "data": {
+                "evidence": [
+                  {
+                    "n": 1,
+                    "pid": "FEE-2024#1.2",
+                    "doc_id": "FEE-2024",
+                    "title": "Fee Payment and Refund Policy 2024",
+                    "type": "policy",
+                    "date": "2024-06-20",
+                    "page": 1,
+                    "section": "1.2",
+                    "heading": "Late Fee",
+                    "score": 16.004,
+                    "coverage": 1.0,
+                    "text": "A late fee of Rs 50 per day is charged on delayed payment, subject to a maximum of Rs 1000. The late fee is calculated from the day after the due date.",
+                    "key_sentences": [
+                      "A late fee of Rs 50 per day is charged on delayed payment, subject to a maximum of Rs 1000.",
+                      "The late fee is calculated from the day after the due date."
+                    ]
+                  },
+                  {
+                    "n": 2,
+                    "pid": "CIR-2025-09#3",
+                    "doc_id": "CIR-2025-09",
+                    "title": "Circular 2025/09 - Revised Attendance and Fee Norms",
+                    "type": "circular",
+                    "date": "2025-08-12",
+                    "page": 2,
+                    "section": "3",
+                    "heading": "Revised Late Fee",
+                    "score": 15.421,
+                    "coverage": 1.0,
+                    "text": "The late fee on delayed payment is revised to Rs 100 per day, subject to a maximum of Rs 2000, for semesters beginning on or after 1 August 2025.",
+                    "key_sentences": [
+                      "The late fee on delayed payment is revised to Rs 100 per day, subject to a maximum of Rs 2000, for semesters beginning on or after 1 August 2025."
+                    ]
+                  },
+                  {
+                    "n": 3,
+                    "pid": "FEE-2024#3.3",
+                    "doc_id": "FEE-2024",
+                    "title": "Fee Payment and Refund Policy 2024",
+                    "type": "policy",
+                    "date": "2024-06-20",
+                    "page": 3,
+                    "section": "3.3",
+                    "heading": "Fee Receipts",
+                    "score": 6.771,
+                    "coverage": 0.5,
+                    "text": "Fee receipts are generated on the portal immediately after payment and can be downloaded at any time.",
+                    "key_sentences": [
+                      "Fee receipts are generated on the portal immediately after payment and can be downloaded at any time."
+                    ]
+                  },
+                  {
+                    "n": 4,
+                    "pid": "FEE-2024#1.3",
+                    "doc_id": "FEE-2024",
+                    "title": "Fee Payment and Refund Policy 2024",
+                    "type": "policy",
+                    "date": "2024-06-20",
+                    "page": 1,
+                    "section": "1.3",
+                    "heading": "Payment Modes",
+                    "score": 5.386,
+                    "coverage": 0.5,
+                    "text": "Fees can be paid through the college portal by UPI, net banking or card, or by demand draft at the Accounts Office. Cash is not accepted.",
+                    "key_sentences": [
+                      "Fees can be paid through the college portal by UPI, net banking or card, or by demand draft at the Accounts Office."
+                    ]
+                  }
+                ],
+                "bullets": [
+                  {
+                    "text": "A late fee of Rs 50 per day is charged on delayed payment, subject to a maximum of Rs 1000.",
+                    "cite": 1
+                  },
+                  {
+                    "text": "The late fee on delayed payment is revised to Rs 100 per day, subject to a maximum of Rs 2000, for semesters beginning on or after 1 August 2025.",
+                    "cite": 2
+                  }
+                ],
+                "conflicts": [
+                  {
+                    "unit": "Rs",
+                    "subject": "Late Fee / Revised Late Fee",
+                    "sources": [
+                      {
+                        "doc_id": "FEE-2024",
+                        "title": "Fee Payment and Refund Policy 2024",
+                        "type": "policy",
+                        "date": "2024-06-20",
+                        "page": 1,
+                        "section": "1.2",
+                        "sentence": "A late fee of Rs 50 per day is charged on delayed payment, subject to a maximum of Rs 1000.",
+                        "values": [
+                          "1000",
+                          "50"
+                        ]
+                      },
+                      {
+                        "doc_id": "CIR-2025-09",
+                        "title": "Circular 2025/09 - Revised Attendance and Fee Norms",
+                        "type": "circular",
+                        "date": "2025-08-12",
+                        "page": 2,
+                        "section": "3",
+                        "sentence": "The late fee on delayed payment is revised to Rs 100 per day, subject to a maximum of Rs 2000, for semesters beginning on or after 1 August 2025.",
+                        "values": [
+                          "100",
+                          "2000"
+                        ]
+                      }
+                    ],
+                    "proposed_governing": "CIR-2025-09",
+                    "basis": "Latest-dated source (CIR-2025-09, 2025-08-12) normally overrides earlier ones, but all of them are on record until staff confirm."
+                  }
+                ],
+                "best_coverage": 1.0,
+                "specialist_pid": 355,
+                "indexed_passages": 38,
+                "elapsed_ms": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

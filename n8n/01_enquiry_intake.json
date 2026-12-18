@@ -1,0 +1,204 @@
+{
+  "name": "Campus Helpdesk - 1. Enquiry intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "campus-enquiry",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b9f78e22-590f-5309-a018-5ca60301482c",
+      "name": "Receive enquiry",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "campus-enquiry-intake"
+    },
+    {
+      "parameters": {},
+      "id": "7641216f-f140-5f68-907c-9a0cb32e96e5",
+      "name": "Manual test enquiry",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "body.student_name",
+              "value": "Asha Verma",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "body.student_email",
+              "value": "student@example.com",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "body.question",
+              "value": "What is the fine for an overdue library book?",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "body.source",
+              "value": "n8n-manual",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cd200d5d-3e0e-577f-ae0b-ee3d06accebe",
+      "name": "Sample enquiry",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/enquiries",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ student_name: $json.body.student_name, student_email: $json.body.student_email, question: $json.body.question, source: $json.body.source || 'n8n' }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "b9e4be94-2dc4-5d57-a284-1aea30091805",
+      "name": "Run helpdesk agents",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://host.docker.internal:8000/api/tickets/' + $json.ticket_id + '/n8n-log' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ outcome: $json.status, priority: $json.priority, topic: $json.topic, conflicts: $json.conflicts, citations: $json.citations, workflow: 'enquiry-intake' }) }}",
+        "options": {}
+      },
+      "id": "e4e9b509-00a2-5d36-be41-68ea32ec1340",
+      "name": "Log outcome",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ticket_id: $('Run helpdesk agents').item.json.ticket_id, status: $('Run helpdesk agents').item.json.status, priority: $('Run helpdesk agents').item.json.priority, message: 'Queued for staff approval' }) }}",
+        "options": {}
+      },
+      "id": "8e4063ad-869f-58e9-a471-2d173b040eab",
+      "name": "Respond with ticket",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        940,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Enquiry intake\nWebhook (or manual test) -> Python backend runs Enquiry, Policy Specialist (A2A) and Reviewer agents via LangGraph/CrewAI -> outcome logged -> ticket returned.\nBackend URL: change host.docker.internal:8000 if n8n is not in Docker.",
+        "height": 160,
+        "width": 520
+      },
+      "id": "fe09a603-af91-5058-9ebd-9555aca4dfce",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -200
+      ]
+    }
+  ],
+  "connections": {
+    "Receive enquiry": {
+      "main": [
+        [
+          {
+            "node": "Run helpdesk agents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual test enquiry": {
+      "main": [
+        [
+          {
+            "node": "Sample enquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample enquiry": {
+      "main": [
+        [
+          {
+            "node": "Run helpdesk agents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run helpdesk agents": {
+      "main": [
+        [
+          {
+            "node": "Log outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log outcome": {
+      "main": [
+        [
+          {
+            "node": "Respond with ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

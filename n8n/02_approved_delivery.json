@@ -1,0 +1,188 @@
+{
+  "name": "Campus Helpdesk - 2. Approved reply delivery",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "campus-approved",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "63c114c0-309b-5a05-9d8f-cf75a3eff32f",
+      "name": "Receive approved reply",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        100
+      ],
+      "webhookId": "campus-approved-delivery"
+    },
+    {
+      "parameters": {
+        "fromEmail": "Campus Helpdesk <helpdesk@example.com>",
+        "toEmail": "={{ $json.body.to }}",
+        "subject": "={{ $json.body.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.body.body }}",
+        "options": {}
+      },
+      "id": "01fcdf06-368f-5eae-b76e-144a7af63c38",
+      "name": "Send email to student",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        100
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_ME",
+          "name": "SMTP account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Receive approved reply').item.json.body.callback }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ status: 'sent', message_id: $json.messageId || '', detail: 'SMTP accepted by n8n Send Email node' }) }}",
+        "options": {}
+      },
+      "id": "cda85205-e08a-5397-90e9-4f088984d283",
+      "name": "Report: sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Receive approved reply').item.json.body.callback }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ status: 'failed', detail: String($json.error || 'send failed') }) }}",
+        "options": {}
+      },
+      "id": "00d4b202-855d-5139-b84a-29c3180d2121",
+      "name": "Report: failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, ticket_id: $('Receive approved reply').item.json.body.ticket_id }) }}",
+        "options": {}
+      },
+      "id": "3a4799bb-7470-53dc-8f60-8af0b17ad293",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "options": {
+          "responseCode": 502
+        },
+        "responseBody": "={{ JSON.stringify({ ok: false }) }}"
+      },
+      "id": "3a17dc12-77b7-57fa-b6f8-b1afe5f0d810",
+      "name": "Respond failed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Approved reply delivery\nCalled by the backend ONLY after a staff member approves. Sends a real email via SMTP, then reports back to the backend. 'Sent' here only means the SMTP server accepted it - receipt is verified separately by IMAP (scripts/verify_email.py or the dashboard button).",
+        "height": 170,
+        "width": 560
+      },
+      "id": "fe09a603-af91-5058-9ebd-9555aca4dfce",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -200
+      ]
+    }
+  ],
+  "connections": {
+    "Receive approved reply": {
+      "main": [
+        [
+          {
+            "node": "Send email to student",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email to student": {
+      "main": [
+        [
+          {
+            "node": "Report: sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report: failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report: sent": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report: failed": {
+      "main": [
+        [
+          {
+            "node": "Respond failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

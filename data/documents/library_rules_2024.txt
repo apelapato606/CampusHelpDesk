@@ -1,0 +1,29 @@
+DOC-ID: LIB-2024
+TITLE: Central Library Rules 2024
+TYPE: policy
+DATE: 2024-06-25
+TOPICS: library
+
+=== PAGE 1 ===
+Section 1.1 Membership
+Every enrolled student is a member of the Central Library and receives a library account linked to the identity card. Membership lapses on graduation or withdrawal.
+Section 1.2 Library Hours
+The library is open from 8:30 AM to 8:00 PM on working days and from 9:00 AM to 1:00 PM on Saturdays. During examination periods it remains open until 11:00 PM.
+
+=== PAGE 2 ===
+Section 2.1 Borrowing Limits
+Undergraduate students may borrow 3 books at a time for 14 days. Postgraduate students may borrow 5 books at a time for 21 days.
+Section 2.2 Renewal
+A book may be renewed twice for the same period if no other member has reserved it. Renewal can be done on the library portal.
+
+=== PAGE 3 ===
+Section 3.1 Overdue Fines
+A fine of Rs 2 per day is charged for each overdue book. Borrowing privileges are suspended while a fine remains unpaid.
+Section 3.2 Lost or Damaged Books
+A member who loses or damages a book must replace it with the same edition or pay its current price plus Rs 100 as processing charges.
+
+=== PAGE 4 ===
+Section 4.1 Reference Books
+Reference books, journals and project reports cannot be issued and may be consulted only within the library.
+Section 4.2 Digital Library
+The digital library and e-journals can be accessed from outside the campus by logging in with the college email account.

@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#0E5C4A"
+backgroundColor = "#F2F5F3"
+secondaryBackgroundColor = "#E4EBE7"
+textColor = "#10231D"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+
+[secrets]
+files = [".streamlit/secrets.toml"]

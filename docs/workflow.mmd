@@ -1,0 +1,19 @@
+flowchart LR
+  S[Student enquiry<br/>webhook / dashboard] --> N1[n8n WF1: intake + log]
+  N1 --> API[FastAPI /api/enquiries]
+  subgraph LG[LangGraph shared state and routing]
+    C[classify<br/>Enquiry Agent] --> R[retrieve<br/>RAG BM25] --> A[a2a_consult] --> K[crew: Policy Specialist + Response Reviewer] --> G{grounded?}
+    G -- no, retry once --> K
+    G -- yes --> CF[conflict check] --> RT{route}
+    RT -- conflict / exception / missing evidence --> E[escalate_to_staff]
+    RT -- routine --> Q[queue_for_approval]
+  end
+  API --> C
+  A <-. A2A JSON-RPC message/send .-> SP[(Policy Specialist<br/>separate process :9001)]
+  E --> H[[Staff approval desk]]
+  Q --> H
+  H -- reject --> X[Rejected, logged]
+  H -- approve + rulings --> N2[n8n WF2: Send Email SMTP]
+  N2 --> IN[(Test inbox)]
+  N2 -- callback status --> API
+  IN -- IMAP check --> V[Receipt verified]
